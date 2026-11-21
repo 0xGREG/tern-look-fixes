@@ -1,0 +1,7 @@
+schema = 1
+id = "tern-look-fixes"
+name = "Tern Look Fixes"
+version = "0.1.0"
+description = "Fixes how Tern looks: full-width OMP transcripts, square corners, readable tab titles, folded tool calls and thoughts, footer spacing and an optional background image."
+window = "window.luau"
+styles = ["omp-layout.css", "square-corners.css", "tab-bar.css", "collapse.css", "spacing.css"]

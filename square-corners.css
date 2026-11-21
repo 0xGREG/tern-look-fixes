@@ -1,0 +1,14 @@
+/* Tern's shared corner radii. */
+:root {
+	--r-chip: 0px !important;
+	--r-ctl: 0px !important;
+	--r-card: 0px !important;
+	--r-panel: 0px !important;
+	--ov-r: 0px !important;
+	--tn-island-r: 0px !important;
+}
+
+/* Most of Tern's CSS hard-codes radii instead of using the variables above. */
+* {
+	border-radius: 0 !important;
+}

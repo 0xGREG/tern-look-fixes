@@ -1,0 +1,13 @@
+/* omp hangs a footer line below two kinds of blocks: the turn footer under an answer
+   (copy · time · tokens · cost) and the tools row under a user message (copy · rewind ·
+   time). Both are absolutely positioned, so they take no room and whatever comes next
+   (the idle recap, the next message, the "Worked for …" line) overlaps them. This margin
+   adds to the transcript's usual gap between blocks, leaving about 13px below each footer
+   (the gap after a user message is 5px wider to begin with). */
+.sf-main > [data-role='omp.assistant'] + .sf-row[data-role='omp.recap'],
+.sf-main > [data-role='omp.assistant'] + .sf-card[data-role='omp.user'] {
+	margin-top: calc(var(--sf-lh) - 3px) !important;
+}
+.sf-main > .sf-card[data-role='omp.user'] + * {
+	margin-top: calc(var(--sf-lh) - 8px) !important;
+}

@@ -1,0 +1,20 @@
+/* Folded tool calls show only their head line. omp folds every finished tool call
+   (and every running one except edit/write); Tern then shows a clamped preview of
+   its output. Hiding the preview the way Tern already does for `.nopreview` cards
+   keeps a click on the head expanding the full output. */
+.sf-main .sf-tool.collapsed > .sf-tool-body,
+.sf-main .sf-tool.collapsed > .sf-tool-more {
+	display: none !important;
+}
+
+/* Running and pending tool calls stay folded too. omp opens edit/write while they
+   stream their diff; this hides it, and any live output, until the call finishes. */
+.sf-main .sf-tool:is(.st-running, .st-pending) > .sf-tool-body,
+.sf-main .sf-tool:is(.st-running, .st-pending) > .sf-tool-more {
+	display: none !important;
+}
+
+/* A streaming thought shows only its "Thinking…" head; omp folds finished ones. */
+.sf-section[data-role='omp.thinking.live'] > .sf-section-body {
+	display: none !important;
+}

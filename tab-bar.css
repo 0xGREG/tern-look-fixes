@@ -1,0 +1,6 @@
+/* Larger tab titles while the rest of the interface stays compact (ui_font_size).
+   Tern zooms this by ui_font_size / 13: 14.4px is about 16.6px on screen at ui_font_size 15. */
+nav#tabbar .kit-tab,
+nav#tabbar .tn-session-tab {
+	font-size: 14.4px !important;
+}
