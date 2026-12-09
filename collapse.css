@@ -1,20 +1,22 @@
-/* Folded tool calls show only their head line. omp folds every finished tool call
-   (and every running one except edit/write); Tern then shows a clamped preview of
-   its output. Hiding the preview the way Tern already does for `.nopreview` cards
-   keeps a click on the head expanding the full output. */
-.sf-main .sf-tool.collapsed > .sf-tool-body,
-.sf-main .sf-tool.collapsed > .sf-tool-more {
+/* Folded tool calls show only their head line, running ones included. omp folds
+   every finished tool call and running ones such as bash; Tern then shows a clamped
+   preview of their output. Hiding the preview the way Tern already does for
+   `.nopreview` cards keeps a click on the head expanding the full output.
+   Running cards omp opens (eval, edit/write streaming a diff) stay as Tern draws
+   them: CSS can't tell omp's open state from one the user clicked, so hiding them
+   would leave them impossible to open.
+   Under Tern's Fold work, a click on a step's line opens that step (`.sf-work-open`)
+   and Tern hides its head, the line standing for it; such a step keeps Tern's own
+   preview and "Show all" button, or it would show nothing at all. */
+.sf-main .sf-tool.collapsed:not(.sf-work-open) > .sf-tool-body,
+.sf-main .sf-tool.collapsed:not(.sf-work-open) > .sf-tool-more {
 	display: none !important;
 }
 
-/* Running and pending tool calls stay folded too. omp opens edit/write while they
-   stream their diff; this hides it, and any live output, until the call finishes. */
-.sf-main .sf-tool:is(.st-running, .st-pending) > .sf-tool-body,
-.sf-main .sf-tool:is(.st-running, .st-pending) > .sf-tool-more {
-	display: none !important;
-}
-
-/* A streaming thought shows only its "Thinking…" head; omp folds finished ones. */
-.sf-section[data-role='omp.thinking.live'] > .sf-section-body {
+/* A streaming thought shows only its "Thinking…" head; omp folds finished ones. Tern
+   marks an opened step on the transcript block holding the thought or on the
+   thought itself; there the head is hidden, so the body stays. */
+.sf-main > :not(.sf-work-open) .sf-section[data-role='omp.thinking.live']:not(.sf-work-open) > .sf-section-body,
+.sf-main > .sf-section[data-role='omp.thinking.live']:not(.sf-work-open) > .sf-section-body {
 	display: none !important;
 }
