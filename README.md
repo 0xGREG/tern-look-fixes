@@ -7,7 +7,7 @@ A [Tern](https://stencil.so/tern) plugin that fixes how Tern looks:
 - **Tab bar** (`tab-bar.css`): larger tab titles, for use with a smaller `ui_font_size` in Tern's `settings.json`.
 - **Folded tool calls and thoughts** (`collapse.css`): folded tool calls, running or finished, show only their head line instead of a clipped output preview, and the live "Thinking…" block shows only its head. Clicking a tool call's head expands it. Running calls omp opens (eval, edit/write streaming a diff) show as Tern draws them, so a click can fold and open them. With Tern's *Fold work* on, clicking a step's line under "Worked for …" opens it as Tern draws it: its output preview and **Show all** button.
 - **Spacing** (`spacing.css`): room below omp's footer lines (copy · time · tokens · cost under an answer; copy · rewind · time under your message) so what follows doesn't sit against them.
-- **Background image** (`window.luau`): a picture behind every pane, under a dark layer that keeps text readable. Set it from the palette:
+- **Background image** (`window.luau`): a picture behind every pane, under a dark layer that keeps text readable. Floating panes (picture in picture, peeks, inbox answers) keep Tern's opaque background, since they sit over other panes. Set it from the palette:
   - **Background image: choose…** asks for the path to a JPEG or PNG.
   - **Background image: darker / lighter** changes the dark layer in 5% steps (default 80%, from 30% to 95%).
   - **Background image: off** removes it.

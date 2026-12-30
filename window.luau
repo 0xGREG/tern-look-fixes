@@ -64,8 +64,11 @@ local function sheet(b64: string, percent: number): string
 		"	background-position: center !important;",
 		"}",
 		-- The layers between the window and the transcript or terminal grid paint the
-		-- theme background; clear them so the image shows through.
-		".tn-stage, section.tn-pane, .tn-body, .tv, .tv-blocks, .tv-block, .tv-grid {",
+		-- theme background; clear them so the image shows through. Floating panes
+		-- (picture in picture, peeks, inbox answers) sit over other panes, not over the
+		-- image, so they keep Tern's opaque background.
+		".tn-stage, section.tn-pane:not(.pip, .glimpse, .summoned),",
+		"section.tn-pane:not(.pip, .glimpse, .summoned) :is(.tn-body, .tv, .tv-blocks, .tv-block, .tv-grid) {",
 		"	background: transparent !important;",
 		"}",
 	}, "\n")
